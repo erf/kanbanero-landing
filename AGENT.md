@@ -45,7 +45,7 @@ Plain HTML + CSS, no build step, no framework, no JS dependencies.
 - Any structured data (JSON-LD) goes inline in `<script type="application/ld+json">`
   blocks — we already have `SoftwareApplication` and `FAQPage`.
 - App Store URL: `https://apps.apple.com/app/kanbanero/id1645553955`
-- Price: **$8.99**, one-time purchase.
+- Price: **$12.99**, one-time purchase.
 
 ## Regenerating the OG image
 
