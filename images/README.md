@@ -3,7 +3,7 @@
 Replace the filenames referenced in `../index.html`:
 
 - `icon.png` — app icon (already copied from `assets/icon/icon.png`; replace with a higher-res version if you have one)
-- `screenshot-1.jpg` … `screenshot-5.jpg` — the en-US Mac App Store screenshots
+- `screenshot-1.jpg` … `screenshot-6.jpg` — the en-US Mac App Store screenshots
   from the app repo (`store/app-store/screenshots/mac/en-US/`), converted with
   `sips -s format jpeg -s formatOptions 85` to keep the page light
 - `preview.mp4` — the en-US Mac App Store preview video from the app repo
