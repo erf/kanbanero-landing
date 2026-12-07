@@ -379,5 +379,26 @@ columns:
 })();
 </script>
 
+<script>
+// Pass the visitor's source on to App Store Analytics: a visit with
+// ?ref=producthunt (Product Hunt adds it) or ?utm_source=... gets
+// pt/ct campaign parameters on every App Store link.
+(function () {
+  var PROVIDER_TOKEN = '625692'; // pt from App Store Connect > App Analytics > Campaigns
+  if (!PROVIDER_TOKEN) return;
+  var params = new URLSearchParams(location.search);
+  var source = (params.get('ref') || params.get('utm_source') || '').toLowerCase();
+  source = source.replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+  if (!source) return;
+  document.querySelectorAll('a[href^="https://apps.apple.com/"]').forEach(function (a) {
+    var url = new URL(a.href);
+    url.searchParams.set('pt', PROVIDER_TOKEN);
+    url.searchParams.set('ct', source);
+    url.searchParams.set('mt', '8');
+    a.href = url.toString();
+  });
+})();
+</script>
+
 </body>
 </html>
