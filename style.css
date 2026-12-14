@@ -243,6 +243,11 @@ kbd {
   margin-right: 2px;
 }
 
+/* about */
+.about h2 { font-size: 26px; margin: 0 0 20px; }
+.about p { line-height: 1.7; margin: 0 0 14px; max-width: 680px; }
+.about p:last-child { margin-bottom: 0; }
+
 /* cta-bottom */
 .cta-bottom { text-align: center; padding-bottom: 64px; }
 
