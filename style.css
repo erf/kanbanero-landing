@@ -8,7 +8,6 @@
   --card: #ffffff;
   --radius: 10px;
   --maxw: 880px;
-  --preview-gap: 52px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -82,7 +81,7 @@ section, header, footer {
 .btn.ghost:hover { border-color: var(--fg); }
 
 /* preview video */
-.preview { max-width: 928px; padding: var(--preview-gap) 24px 12px; }
+.preview { max-width: 928px; padding: 52px 24px 12px; }
 .preview video {
   display: block;
   width: 100%;
@@ -95,11 +94,10 @@ section, header, footer {
   .preview video { box-shadow: 0 18px 50px #0008, 0 0 0 1px #fff2; }
 }
 @media (max-width: 600px) {
-  :root { --preview-gap: 38px; }
   .hero { padding: 36px 12px 0; }
   .hero .icon { width: 76px; height: 76px; margin-bottom: 12px; }
   .hero .tagline { margin-bottom: 24px; }
-  .preview { padding: var(--preview-gap) 16px 0; }
+  .preview { padding: 38px 16px 0; }
   .preview video { border-radius: 8px; }
 }
 
@@ -123,28 +121,17 @@ section, header, footer {
   background: url("images/santa-hat.svg") center / contain no-repeat;
   pointer-events: none;
 }
-.hero.december::before, .snowfall {
+.snowfall {
   position: absolute;
-  inset: 0 0 calc(-1 * var(--preview-gap));
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-}
-.hero.december::before {
-  content: "";
-  color-scheme: light dark;
-  background: url("images/winter.svg") center bottom / clamp(100%, 490px, 116%) auto no-repeat;
-}
-@media (min-width: 2400px) {
-  .hero.december::before {
-    max-width: 2400px;
-    margin: auto;
-    mask-image: linear-gradient(to right, transparent, black 6% 94%, transparent);
-  }
-}
-.snowfall {
   overflow: hidden;
   container-type: size;
-  mask-image: radial-gradient(ellipse 195px 60% at 50% 60%, #0002 60%, #000);
+  /* Keep the copy clear and fade out above the video. */
+  mask-image: radial-gradient(ellipse 210px 70% at 50% 72%, transparent 70%, black),
+              linear-gradient(black 55%, transparent);
+  mask-composite: intersect;
 }
 .snowfall span {
   position: absolute;
@@ -156,8 +143,8 @@ section, header, footer {
   animation: snow-fall linear infinite, snow-drift ease-in-out infinite alternate;
 }
 .snowfall span:nth-child(9n + 2) {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   background: url("images/snowflake.svg") center / contain no-repeat;
 }
 @keyframes snow-fall {
