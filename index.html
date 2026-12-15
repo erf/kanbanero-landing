@@ -52,7 +52,9 @@
 <body>
 
 <header class="hero">
-  <img class="icon" src="images/icon.png" alt="" width="86" height="86" />
+  <div class="app-icon">
+    <img class="icon" src="images/icon.png" alt="" width="86" height="86" />
+  </div>
   <h1>Kanbanero</h1>
   <p class="tagline"><span>Simple, local-first kanban for Mac</span> Each board is a plain YAML file</p>
 
@@ -62,6 +64,54 @@
   <p class="price"><strong>$8.99</strong> until Dec 16, then $12.99<br />A one-time purchase</p>
   <p class="sub">Apple Silicon · macOS 14.6 or later</p>
 </header>
+
+<script>
+(function () {
+  // Only this December, in the visitor's local time.
+  const now = new Date();
+  const end = new Date(2027, 0, 1);
+  if (now < new Date(2026, 11, 1) || now >= end) return;
+
+  const hero = document.querySelector('.hero');
+  const snow = document.createElement('div');
+  snow.className = 'snowfall';
+  snow.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 90; i++) {
+    const flake = document.createElement('span');
+    const size = 2 + Math.random() * 4;
+    flake.style.left = (i % 10 + Math.random()) * 10 + '%';
+    flake.style.fontSize = size + 'px';
+    flake.style.opacity = 0.45 + Math.random() * 0.55;
+    const duration = 24 - 2.5 * size;
+    flake.style.animationDuration = duration + 's, ' + (3 + Math.random() * 4) + 's';
+    flake.style.animationDelay = -Math.random() * duration + 's';
+    snow.appendChild(flake);
+  }
+
+  const toggle = document.createElement('button');
+  toggle.className = 'snow-toggle';
+  toggle.title = toggle.ariaLabel = 'Pause snowfall';
+  toggle.addEventListener('click', function () {
+    const paused = hero.classList.toggle('snow-paused');
+    toggle.title = toggle.ariaLabel = paused ? 'Resume snowfall' : 'Pause snowfall';
+  });
+  hero.classList.add('december');
+  hero.prepend(snow, toggle);
+
+  // A full month exceeds the browser's maximum timeout.
+  function checkDate() {
+    const remaining = end - Date.now();
+    if (remaining > 0) {
+      setTimeout(checkDate, Math.min(remaining, 86400000));
+    } else {
+      snow.remove();
+      toggle.remove();
+      hero.classList.remove('december', 'snow-paused');
+    }
+  }
+  checkDate();
+})();
+</script>
 
 <section class="preview" aria-label="App preview">
   <video controls playsinline preload="metadata" poster="images/preview-poster.jpg" aria-label="Kanbanero demo">

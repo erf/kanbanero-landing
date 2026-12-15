@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 240">
+  <style>
+    :root {
+      --ridge: #d9e9f2;
+      --forest: #bed8e4;
+      --ground: #fafaf7;
+      --snow: #fff;
+      --bank: #f2f9fe;
+      --pine: #276262;
+      --shade: #184553;
+      --shadow: #d9e6ec;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ridge: #22354a;
+        --forest: #304961;
+        --ground: #111;
+        --snow: #91afc8;
+        --bank: #52708d;
+        --pine: #175052;
+        --shade: #0c303a;
+        --shadow: #1a2e42;
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="bank" x2="0" y2="1">
+      <stop stop-color="var(--bank)"/>
+      <stop offset=".52" stop-color="var(--shadow)"/>
+      <stop offset="1" stop-color="var(--ground)"/>
+    </linearGradient>
+    <linearGradient id="smoke" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="white" stop-opacity=".6"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffca58" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#ffae39" stop-opacity="0"/>
+    </radialGradient>
+    <path id="spruce" d="M0 0L-11 30-6 28-16 49-9 47-22 70H22L9 47 16 49 6 28 11 30Z"/>
+    <g id="grove" fill="var(--forest)">
+      <use href="#spruce" y="8"/>
+      <use href="#spruce" transform="translate(21 25) scale(.8)"/>
+      <use href="#spruce" transform="translate(50 -14) scale(1.4)"/>
+      <use href="#spruce" transform="translate(76 12) scale(1.1)"/>
+      <use href="#spruce" x="110" y="16"/>
+      <use href="#spruce" transform="translate(132 40) scale(.65)"/>
+    </g>
+    <g id="fir">
+      <path fill="var(--shade)" d="M-5 110H5V148H-5Z"/>
+      <path fill="var(--pine)" d="M0 7Q-9 32-25 48L-14 47Q-21 66-39 84L-23 82Q-30 99-53 125Q0 142 53 125 30 99 23 82L39 84Q21 66 14 47L25 48Q9 32 0 7Z"/>
+      <path fill="var(--shade)" d="M0 7Q9 32 25 48L14 47Q21 66 39 84L23 82Q30 99 53 125Q23 135-14 132L7 114-5 112 9 86-6 81 5 48-5 43Z"/>
+      <path fill="var(--snow)" d="M-27 40Q-10 19-2 1Q0-3 2 1Q10 19 27 40Q24 46 10 39 1 46-9 40-29 48-27 40Z"/>
+      <path fill="var(--snow)" d="M-14 47Q-27 69-42 79Q-42 86-24 81-14 87 0 75 11 85 24 80 40 87 42 79 30 67 14 47L23 70Q10 69 1 57-6 68-23 72Z"/>
+      <path fill="var(--snow)" d="M-23 82Q-39 107-56 120Q-55 130-30 122-18 132 0 118 15 130 28 121 53 131 56 120 37 102 23 82L34 109Q16 108 3 94-13 110-35 112Z"/>
+    </g>
+    <g id="window">
+      <circle r="23" fill="url(#glow)"/>
+      <rect x="-8" y="-10" width="16" height="20" rx="1" fill="#ffdf81" stroke="#713229" stroke-width="2"/>
+      <path d="M-8 0H8M0-10V10" stroke="#ae542e" stroke-width="2"/>
+      <path d="M-9 11H9" stroke="var(--snow)" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="bulb">
+      <circle r="10" fill="url(#glow)"/>
+      <circle r="2.6" fill="#fff1ad"/>
+    </g>
+  </defs>
+
+  <!-- Distant hills and tree line -->
+  <path fill="var(--ridge)" d="M0 74Q124 82 310 163T690 240H0ZM1440 95Q1302 87 1118 172T750 240H1440Z"/>
+  <use href="#grove" transform="translate(0 91) scale(1.45)"/>
+  <use href="#grove" transform="translate(182 132) scale(.95)"/>
+  <use href="#grove" transform="translate(311 142) scale(.93)"/>
+  <use href="#grove" transform="translate(460 181) scale(.5)"/>
+  <use href="#grove" transform="translate(974 174) scale(-.55 .55)"/>
+  <use href="#grove" transform="translate(1110 144) scale(-.94 .94)"/>
+  <use href="#grove" transform="translate(1236 134) scale(-1 1)"/>
+  <use href="#grove" transform="translate(1440 112) scale(-1.5 1.5)"/>
+  <path fill="var(--forest)" d="M0 157Q397 161 584 240H0ZM1440 175Q1074 156 852 240H1440Z"/>
+  <path fill="url(#bank)" d="M0 173C257 154 423 240 720 240S1268 132 1440 166V240H0Z"/>
+
+  <!-- Snow-covered cabin -->
+  <g transform="translate(190 105)">
+    <ellipse cx="63" cy="88" rx="91" ry="6" fill="var(--shadow)"/>
+    <path d="M75 3C73-15 105-19 84-41S83-75 84-77H98C72-54 128-37 98-17Q81-8 81 3Z" fill="url(#smoke)"/>
+    <path fill="#863831" d="M72-11H85V33H72Z"/>
+    <path d="M71-11H86" stroke="var(--snow)" stroke-width="6" stroke-linecap="round"/>
+    <path fill="#bb4128" d="M0 88V42L31 9 67 42V88Z"/>
+    <path fill="#8c3529" d="M65 42H115V88H65Z"/>
+    <path fill="#453742" d="M-11 44L31 4H87L127 44V51H62L31 20-5 54Z"/>
+    <path fill="var(--snow)" d="M-14 43L25 3Q28 0 34 0H85Q90 0 94 4L130 43Q133 51 119 48 111 58 102 48H62L31 15-8 51Q-17 52-14 43Z"/>
+    <circle cx="31" cy="38" r="6" fill="#ffe18d" stroke="#852a22" stroke-width="2"/>
+    <path fill="#254149" d="M38 88V56H56V88Z"/>
+    <circle cx="52" cy="74" r="1.6" fill="#ffc867"/>
+    <use href="#window" x="18" y="66"/>
+    <use href="#window" x="90" y="66"/>
+  </g>
+  <use href="#fir" transform="translate(72 41) scale(1.07)"/>
+  <use href="#fir" transform="translate(145 87) scale(.78)"/>
+  <use href="#fir" transform="translate(364 109) scale(.65)"/>
+  <use href="#fir" transform="translate(417 145) scale(.46)"/>
+  <use href="#fir" transform="translate(1022 146) scale(.47)"/>
+  <use href="#fir" transform="translate(1082 97) scale(.73)"/>
+  <use href="#fir" transform="translate(1326 90) scale(.74)"/>
+  <use href="#fir" transform="translate(1397 36) scale(1)"/>
+
+  <!-- Christmas tree -->
+  <g transform="translate(1205 39) scale(1.1)">
+    <ellipse cy="148" rx="68" ry="5" fill="var(--shadow)"/>
+    <use href="#fir"/>
+    <circle r="30" fill="url(#glow)"/>
+    <path fill="#ffd36b" stroke="#f9b445" d="M0-15L4-6 15-5 7 2 9 13 0 8-9 13-7 2-15-5-4-6Z"/>
+    <path fill="none" stroke="#eeb466" stroke-width="1.4" d="M-17 32Q3 41 15 25M-30 68Q-5 76 24 54M-40 106Q-6 116 34 91"/>
+    <use href="#bulb" x="-12" y="34"/>
+    <use href="#bulb" x="8" y="31"/>
+    <use href="#bulb" x="-24" y="69"/>
+    <use href="#bulb" x="-5" y="68"/>
+    <use href="#bulb" x="16" y="59"/>
+    <use href="#bulb" x="-34" y="107"/>
+    <use href="#bulb" x="-13" y="108"/>
+    <use href="#bulb" x="10" y="103"/>
+    <use href="#bulb" x="30" y="94"/>
+    <g fill="#ef5033">
+      <circle cx="-5" cy="52" r="4"/>
+      <circle cx="22" cy="74" r="4"/>
+      <circle cx="-19" cy="92" r="4"/>
+      <circle cx="9" cy="116" r="4"/>
+    </g>
+  </g>
+  <path fill="url(#bank)" d="M0 198Q140 184 287 208L545 240H0ZM1440 179Q1290 183 1115 216L887 240H1440Z"/>
+</svg>

@@ -8,6 +8,7 @@
   --card: #ffffff;
   --radius: 10px;
   --maxw: 880px;
+  --preview-gap: 52px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -81,7 +82,7 @@ section, header, footer {
 .btn.ghost:hover { border-color: var(--fg); }
 
 /* preview video */
-.preview { max-width: 928px; padding: 52px 24px 12px; }
+.preview { max-width: 928px; padding: var(--preview-gap) 24px 12px; }
 .preview video {
   display: block;
   width: 100%;
@@ -94,11 +95,124 @@ section, header, footer {
   .preview video { box-shadow: 0 18px 50px #0008, 0 0 0 1px #fff2; }
 }
 @media (max-width: 600px) {
+  :root { --preview-gap: 38px; }
   .hero { padding: 36px 12px 0; }
   .hero .icon { width: 76px; height: 76px; margin-bottom: 12px; }
   .hero .tagline { margin-bottom: 24px; }
-  .preview { padding: 38px 16px 0; }
+  .preview { padding: var(--preview-gap) 16px 0; }
   .preview video { border-radius: 8px; }
+}
+
+/* December */
+.hero.december {
+  position: relative;
+  isolation: isolate;
+  max-width: none;
+  --sky: #b4d6f1;
+  --muted: #4a5d6d;
+  background: linear-gradient(var(--sky), var(--bg));
+}
+.december .app-icon { position: relative; width: fit-content; margin: 0 auto; }
+.december .app-icon::after {
+  content: "";
+  position: absolute;
+  width: 84%;
+  height: 64%;
+  left: -13%;
+  top: -29%;
+  background: url("images/santa-hat.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+.hero.december::before, .snowfall {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--preview-gap));
+  z-index: -1;
+  pointer-events: none;
+}
+.hero.december::before {
+  content: "";
+  color-scheme: light dark;
+  background: url("images/winter.svg") center bottom / clamp(100%, 490px, 116%) auto no-repeat;
+}
+@media (min-width: 2400px) {
+  .hero.december::before {
+    max-width: 2400px;
+    margin: auto;
+    mask-image: linear-gradient(to right, transparent, black 6% 94%, transparent);
+  }
+}
+.snowfall {
+  overflow: hidden;
+  container-type: size;
+  mask-image: radial-gradient(ellipse 195px 60% at 50% 60%, #0002 60%, #000);
+}
+.snowfall span {
+  position: absolute;
+  top: -20px;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: #fff;
+  animation: snow-fall linear infinite, snow-drift ease-in-out infinite alternate;
+}
+.snowfall span:nth-child(9n + 2) {
+  width: 16px;
+  height: 16px;
+  background: url("images/snowflake.svg") center / contain no-repeat;
+}
+@keyframes snow-fall {
+  to { transform: translateY(calc(100cqh + 20px)); }
+}
+@keyframes snow-drift {
+  from { translate: -16px; }
+  to { translate: 16px; }
+}
+.snow-toggle {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--bg) 50%, transparent);
+  color: var(--muted);
+  cursor: pointer;
+}
+.snow-toggle:hover { background: var(--bg); }
+.snow-toggle::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: url("images/snowflake.svg") center / contain no-repeat;
+  filter: brightness(.35);
+}
+.snow-toggle::after {
+  content: "";
+  width: 3px;
+  height: 11px;
+  border-inline: 3px solid;
+}
+.snow-paused .snow-toggle::after {
+  width: 0;
+  height: 0;
+  border: 6px solid transparent;
+  border-right: 0;
+  border-left: 9px solid;
+}
+.snow-paused .snowfall span { animation-play-state: paused; }
+@media (prefers-color-scheme: dark) {
+  .hero.december { --sky: #152c42; --muted: #b2bfce; }
+  .snow-toggle::before { filter: brightness(.75); }
+}
+@media (max-width: 600px) {
+  .snowfall span:nth-child(n + 41) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowfall span { animation-play-state: paused; }
+  .snow-toggle { display: none; }
 }
 
 /* features */
