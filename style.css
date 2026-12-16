@@ -60,7 +60,6 @@ section, header, footer {
   text-wrap: balance;
 }
 .hero .tagline span { display: block; color: var(--fg); font-weight: 500; }
-.hero .sub { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
 .price { font-size: 14px; margin: 12px 0 0; text-wrap: balance; }
 
 .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
