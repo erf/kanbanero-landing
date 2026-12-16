@@ -67,48 +67,55 @@
 
 <script>
 (function () {
-  // Only this December, in the visitor's local time.
-  const now = new Date();
-  const end = new Date(2027, 0, 1);
-  if (now < new Date(2026, 11, 1) || now >= end) return;
-
   const hero = document.querySelector('.hero');
-  const snow = document.createElement('div');
-  snow.className = 'snowfall';
-  snow.setAttribute('aria-hidden', 'true');
-  for (let i = 0; i < 90; i++) {
-    const flake = document.createElement('span');
-    const size = 2 + Math.random() * 4;
-    flake.style.left = (i % 10 + Math.random()) * 10 + '%';
-    flake.style.fontSize = size + 'px';
-    flake.style.opacity = 0.45 + Math.random() * 0.55;
-    const duration = 24 - 2.5 * size;
-    flake.style.animationDuration = duration + 's, ' + (3 + Math.random() * 4) + 's';
-    flake.style.animationDelay = -Math.random() * duration + 's';
-    snow.appendChild(flake);
+  let dateTimer;
+
+  function startSnow() {
+    const snow = document.createElement('div');
+    snow.className = 'snowfall';
+    snow.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 90; i++) {
+      const flake = document.createElement('span');
+      const size = 2 + Math.random() * 4;
+      flake.style.left = (i % 10 + Math.random()) * 10 + '%';
+      flake.style.fontSize = size + 'px';
+      flake.style.opacity = 0.45 + Math.random() * 0.55;
+      const duration = 24 - 2.5 * size;
+      flake.style.animationDuration = duration + 's, ' + (3 + Math.random() * 4) + 's';
+      flake.style.animationDelay = -Math.random() * duration + 's';
+      snow.appendChild(flake);
+    }
+
+    const toggle = document.createElement('button');
+    toggle.className = 'snow-toggle';
+    toggle.title = toggle.ariaLabel = 'Pause snowfall';
+    toggle.addEventListener('click', function () {
+      const paused = hero.classList.toggle('snow-paused');
+      toggle.title = toggle.ariaLabel = paused ? 'Resume snowfall' : 'Pause snowfall';
+    });
+    hero.classList.add('december');
+    hero.prepend(snow, toggle);
   }
 
-  const toggle = document.createElement('button');
-  toggle.className = 'snow-toggle';
-  toggle.title = toggle.ariaLabel = 'Pause snowfall';
-  toggle.addEventListener('click', function () {
-    const paused = hero.classList.toggle('snow-paused');
-    toggle.title = toggle.ariaLabel = paused ? 'Resume snowfall' : 'Pause snowfall';
-  });
-  hero.classList.add('december');
-  hero.prepend(snow, toggle);
-
-  // A full month exceeds the browser's maximum timeout.
   function checkDate() {
-    const remaining = end - Date.now();
-    if (remaining > 0) {
-      setTimeout(checkDate, Math.min(remaining, 86400000));
-    } else {
-      snow.remove();
-      toggle.remove();
+    const now = new Date();
+    const isDecember = now.getMonth() === 11;
+    const active = hero.classList.contains('december');
+    if (isDecember && !active) {
+      startSnow();
+    } else if (!isDecember && active) {
+      hero.querySelector('.snowfall').remove();
+      hero.querySelector('.snow-toggle').remove();
       hero.classList.remove('december', 'snow-paused');
     }
+
+    // Recheck at local midnight and when a sleeping tab becomes visible.
+    clearTimeout(dateTimer);
+    const midnight = new Date(now);
+    midnight.setHours(24, 0, 0, 0);
+    dateTimer = setTimeout(checkDate, midnight - now);
   }
+  document.addEventListener('visibilitychange', checkDate);
   checkDate();
 })();
 </script>
